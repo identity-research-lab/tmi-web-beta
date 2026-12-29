@@ -14,9 +14,10 @@ module Services
 			return unless project = Project.find(project_id)
 			return unless project.participant_id_field.present?
 			return unless project.csv_data.present?
-
+      
 			begin
 				project.update_attributes(refresh_in_progress: true)
+        project.create_survey_items_from_csv
 				survey_items = project.active_fields
 
 				records = CSV.parse(project.csv_data, headers: true)

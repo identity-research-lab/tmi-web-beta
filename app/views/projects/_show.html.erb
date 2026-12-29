@@ -22,7 +22,7 @@
           
           <% if project.status == "Setup required" %>
             <p>Project data and the analysis schema must be configured before coding can begin.</p>
-            <%= link_to "Manage project data", edit_project_path(project), class: "button" %>
+            <%= link_to "Manage project data", edit_project_path(project), target: "_top", class: "button" %>
           <% elsif project.status == "Ready for analysis" %>
             <p>Project data is configured. Choose a coding pathway to begin analysis.</p>
           <% else %>

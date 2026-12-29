@@ -106,6 +106,7 @@
       </thead>
     </table>
     <% @project.survey_items.order(:csv_header).each do |survey_item| %>
+      <% next if survey_item.is_participant_identifier? %>
       <%= render partial: "survey_items/form", locals: { survey_item: survey_item, dimensions: @dimensions_for_select } %>
     <% end %>
   </div>

@@ -5,7 +5,7 @@ class ForceCreateUuidConstraints < ActiveGraph::Migrations::Base
     add_constraint :Dimension, :uuid #, force: true
     add_constraint :Event, :uuid #, force: true
     add_constraint :Memo, :uuid #, force: true
-    add_constraint :Persoona, :uuid #, force: true
+    add_constraint :Persona, :uuid #, force: true
     add_constraint :Project, :uuid #, force: true
     add_constraint :Researcher, :uuid #, force: true
     add_constraint :SurveyItem, :uuid #, force: true
@@ -19,7 +19,7 @@ class ForceCreateUuidConstraints < ActiveGraph::Migrations::Base
     drop_constraint :Dimension, :uuid
     drop_constraint :Event, :uuid
     drop_constraint :Memo, :uuid
-    drop_constraint :Persoona, :uuid
+    drop_constraint :Persona, :uuid
     drop_constraint :Project, :uuid
     drop_constraint :Researcher, :uuid
     drop_constraint :SurveyItem, :uuid

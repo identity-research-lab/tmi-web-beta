@@ -21,9 +21,9 @@ module Services
 
 				records = CSV.parse(project.csv_data, headers: true)
 				persona_index_base = Persona.count + 1
-
+        
 				# Create personas from records
-				records.each_with_index do |record, i|
+				records[1..-1].each_with_index do |record, i|
 					persona = Persona.find_by(participant_id: record[project.participant_id_field])
 					persona ||= Persona.create!(participant_id: record[project.participant_id_field], identifier: (persona_index_base).to_s.rjust(4, "0"))
           persona_index_base += 1

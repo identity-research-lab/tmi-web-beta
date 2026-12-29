@@ -8,7 +8,7 @@ class Project
   property :researcher, default: "Unspecified Researcher"
   property :description, default: "No description."
   property :csv_data
-  property :participant_id_field, default: "participant_id"
+  property :participant_id_field, default: "ResponseId"
   property :created_at, type: DateTime
   property :updated_at, type: DateTime
   property :refresh_started_at, type: DateTime
@@ -37,8 +37,12 @@ class Project
   end
 
   def create_survey_items_from_csv
+    questions = CSV.parse(self.csv_data, headers: true).first
     survey_fields.each_with_index do |field,i|
-      survey_items.find_or_create_by(csv_header: field, identifier: i + 1)
+      survey_item = survey_items.find_or_create_by(csv_header: field, identifier: i + 1, label: field.gsub(/\-\_/, " ").titleize)
+      survey_item.prompt = questions[field]
+      survey_item.dimension = Dimension.find_by(name: field.gsub("_","/").titleize)
+      survey_item.save
     end
     Event.create(project: self, name: "Survey items", description: "Survey items refreshed from upload.")
   end
